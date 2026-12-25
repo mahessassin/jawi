@@ -11,6 +11,7 @@
 //   "betapa segannya cik jam" (ب ت ڤ س ݢ ن ڽ چ ک ج م ي): mata مات, nama نام, tetapi cuba چوبا, tanda تندا
 // - akhiran -kan -an -nya -lah -kah -ku -mu dieja terpisah dari kata dasarnya; awalan di- = د
 // - kata serapan Arab dan kata umum mengikuti kamus kecil (KAMUS); kata ulang anak-anak = انق٢
+// - angka tetap 0–9; dengan opsi angka (atau aturAngka(true)) menjadi angka Arab ٠١٢٣٤٥٦٧٨٩
 (function (root) {
   const HURUF = {
     b: 'ب', c: 'چ', d: 'د', f: 'ف', g: 'ݢ', h: 'ه', j: 'ج', k: 'ک', l: 'ل', m: 'م', n: 'ن', p: 'ڤ', q: 'ق', r: 'ر',
@@ -188,7 +189,13 @@
   const TOKEN = /[\p{L}'’]+(?:-[\p{L}'’]+)*|[0-9]+|[\s\S]/gu;
   const TANDA = { ',': '،', ';': '؛', '?': '؟', '%': '٪' };
 
-  function analisis(teks, { spasi = true } = {}) {
+  // Angka Arab (Arab-Indic) ٠–٩: bawaannya mati, karena tulisan Jawi masa kini juga lazim memakai 0–9
+  const ANGKA_ARAB = '٠١٢٣٤٥٦٧٨٩';
+  let angkaAktif = false;
+  const aturAngka = p => { angkaAktif = !!p; return angkaAktif; };
+  const keArab = t => t.replace(/[0-9]/g, d => ANGKA_ARAB[d]);
+
+  function analisis(teks, { spasi = true, angka = angkaAktif } = {}) {
     const seg = [];
     for (const t of siapkan(teks).match(TOKEN) || []) {
       if (/\p{L}/u.test(t)) {
@@ -202,7 +209,7 @@
           const e = bagian.map(ejaKata);
           seg.push({ a: e.map(x => x.j).join('-'), l: t, k: e.map(x => x.k).join(' | ') });
         }
-      } else if (/^[0-9]+$/.test(t)) seg.push({ a: t, l: t, k: 'angka' });
+      } else if (/^[0-9]+$/.test(t)) seg.push(angka ? { a: keArab(t), l: t, k: 'angka Arab' } : { a: t, l: t, k: 'angka' });
       else if (t in TANDA) seg.push({ a: TANDA[t], l: t, k: 'tanda baca' });
       else if (!spasi && /^[ \t]$/.test(t)) continue;
       else seg.push({ a: t, l: t, k: '' });
@@ -219,7 +226,12 @@
     'س': 's', 'ش': 'sy', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z', 'ع': '', 'غ': 'gh', 'ڠ': 'ng', 'ف': 'f', 'ڤ': 'p', 'ق': 'k', 'ک': 'k',
     'ك': 'k', 'ݢ': 'g', 'ڬ': 'g', 'ل': 'l', 'م': 'm', 'ن': 'n', 'و': 'u', 'ۏ': 'v', 'ه': 'h', 'ة': 'h', 'ء': "'", 'ي': 'i', 'ى': 'a',
     'ڽ': 'ny', '،': ',', '؛': ';', '؟': '?', '٢': '-2' };
-  const balik = teks => [...String(teks)].map(c => c in BALIK ? BALIK[c] : c).join('');
+  // ٢ sesudah huruf = tanda kata ulang; angka Arab lainnya kembali menjadi 0–9
+  const balik = teks => [...String(teks)].map((c, i, a) => {
+    const n = ANGKA_ARAB.indexOf(c);
+    if (n >= 0 && !(c === '٢' && /\p{L}/u.test(a[i - 1] || ''))) return String(n);
+    return c in BALIK ? BALIK[c] : c;
+  }).join('');
 
   const TENTANG = Object.freeze({
     nama: 'Alih aksara Jawi',
@@ -228,6 +240,6 @@
     hakCipta: '© 2026 Mahesa Muhammad Elba'
   });
 
-  root.AksaraJawi = { alihAksara, analisis, balik, siapkan, latinRapi, ejaKata, sukuKata, KAMUS, HURUF, TENTANG };
+  root.AksaraJawi = { alihAksara, analisis, balik, siapkan, latinRapi, ejaKata, sukuKata, aturAngka, ANGKA_ARAB, KAMUS, HURUF, TENTANG };
   if (typeof module !== 'undefined') module.exports = root.AksaraJawi;
 })(typeof window !== 'undefined' ? window : globalThis);

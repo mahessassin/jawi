@@ -349,6 +349,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
           <div class="seg" role="group" aria-label="Perataan paragraf"><button type="button" data-atur="rata" data-nilai="kiri">Kiri</button><button type="button" data-atur="rata" data-nilai="tengah">Tengah</button><button type="button" data-atur="rata" data-nilai="kanan">Kanan</button><button type="button" data-atur="rata" data-nilai="rata">Rata kiri-kanan</button></div></div>
         <hr>
         <div class="baris"><label class="cek"><input type="checkbox" id="atur-latin"> Tampilkan tulisan Latin di bawah aksara</label></div>
+        <div class="baris"><label class="cek"><input type="checkbox" id="atur-angka"> Pakai angka Arab (<span lang="ar" style="font-family:'Aksara Jawi','Noto Naskh Arabic',sans-serif">١٢٣</span>)</label></div>
       </div>
     </details>
     <button type="button" class="tbl" id="bantuan-buka" aria-label="Bantuan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4M12 17.2v.01"/></svg></button>
@@ -421,14 +422,14 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
       <li><b>e</b> pepet tidak ditulis, <b>é</b> taling ditulis dengan ya: <i>besar</i> → <span class="aks" data-aks="besar"></span>, <i>boleh</i> → <span class="aks" data-aks="boleh"></span>.</li>
       <li>Vokal a di suku kata terbuka kedua dari belakang ditulis dengan alif: <i>kata</i> → <span class="aks" data-aks="kata"></span>, <i>makan</i> → <span class="aks" data-aks="makan"></span>.</li>
       <li>Kata ulang ditulis dengan angka dua: <i>anak-anak</i> → <span class="aks" data-aks="anak-anak"></span>. Awalan <i>di-</i> dan akhiran ditulis bersambung: <i>dimakan</i> → <span class="aks" data-aks="dimakan"></span>.</li>
-      <li>Koma, titik koma, dan tanda tanya diganti tanda Arab: <span class="aks" data-aks=", ; ?"></span>. Angka tetap 0–9.</li>
+      <li>Koma, titik koma, dan tanda tanya diganti tanda Arab: <span class="aks" data-aks=", ; ?"></span>. Angka tetap 0–9; untuk angka Arab seperti <span class="aks" dir="rtl">١٩٤٥</span>, buka <b>Pengaturan tampilan</b> lalu centang <b>Pakai angka Arab</b>.</li>
       <li>Hasilnya mengikuti aturan umum, jadi sebagian kata bisa berbeda dari ejaan kamus. Bila perlu, ubah ejaan Latinnya.</li>
     </ul>
     <h3>Tebal, miring, ukuran, dan tautan</h3>
     <p>Pilih kata, lalu klik <b>B</b> (tebal), <i>I</i> (miring), atau 🔗 (tautan). Pintasannya Ctrl/⌘ + B, I, dan K. Di kotak Latin tandanya terlihat seperti ini: <code>**tebal**</code>, <code>*miring*</code>, <code>[teks](alamat)</code>. Di kertas, tanda itu tidak ikut tercetak. Beri format pada kata utuh: format di tengah kata membuat aksaranya terpotong di situ.</p>
     <p>Ukuran tiap blok diatur dengan pilihan <b>Kecil, Normal, Besar, Sangat besar</b> di kepala blok. Ukuran dasar seluruh dokumen ada di menu <b>Tampilan</b>.</p>
     <h3>Daftar butir dan daftar bernomor</h3>
-    <p>Pilih <b>Tambah → Daftar butir</b> atau <b>Daftar nomor</b>. Satu baris menjadi satu butir. Nomornya ditulis dengan angka biasa (1, 2, 3), seperti kebiasaan Jawi masa kini. Pintasan: ketik <b>- </b> atau <b>1. </b> di awal paragraf. Tekan Enter di baris kosong terakhir untuk keluar dari daftar.</p>
+    <p>Pilih <b>Tambah → Daftar butir</b> atau <b>Daftar nomor</b>. Satu baris menjadi satu butir. Nomornya ditulis dengan angka biasa (1, 2, 3), seperti kebiasaan Jawi masa kini, atau angka Arab bila pilihan <b>Pakai angka Arab</b> dicentang. Pintasan: ketik <b>- </b> atau <b>1. </b> di awal paragraf. Tekan Enter di baris kosong terakhir untuk keluar dari daftar.</p>
     <h3>Tabel</h3>
     <p>Klik <b>Tambah → Tabel</b>. Isi tiap sel dalam huruf Latin. Tekan Enter untuk turun ke baris berikutnya; di baris terakhir, Enter menambah baris baru. Tombol <b>+ Baris</b>, <b>+ Kolom</b>, <b>− Baris</b>, dan <b>− Kolom</b> bekerja di sel yang sedang diisi. Baris pertama bisa dijadikan judul kolom. Klik <b>Pas isi</b> di atas sebuah kolom agar lebarnya mengikuti isinya, misalnya kolom <i>No.</i>; kolom lain mengisi sisa lebar halaman. <b>Sesuai isi</b> dan <b>Selebar kertas</b> mengatur semua kolom sekaligus.</p>
     <h3>Gambar</h3>
@@ -450,8 +451,8 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
 
 <div class="pesan" id="pesan" role="status" aria-live="polite"><span id="pesan-teks"></span><button type="button" id="pesan-aksi" hidden></button></div>
 
-<script src="../transliterasi.js"></script>
-<script src="fitur.js"></script>
+<script src="../transliterasi.js?v=fe563b0f"></script>
+<script src="fitur.js?v=bba7503d"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -533,7 +534,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
 
   // ---------- Kertas (hasil aksara) ----------
   const kertas = $('kertas');
-  const aks = t => { const h = alihAksara(t, { spasi: !!dok.setelan.spasi }); return garis(dok.setelan.spasi ? h : putus(h)); };
+  const aks = t => { const h = alihAksara(t, { spasi: !!dok.setelan.spasi, angka: !!dok.setelan.angka }); return garis(dok.setelan.spasi ? h : putus(h)); };
   // Format: **tebal**, *miring*, [teks](alamat). Penanda diganti karakter khusus (U+E000–E003) yang dilewatkan mesin alih aksara.
   const RE_TAUTAN = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
   const tandai = t => t.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '\uE000$1\uE001').replace(/\*(?=[^\s*])([^*\n]*?[^\s*])\*/g, '\uE002$1\uE003');
@@ -862,6 +863,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     document.querySelectorAll('[data-atur]').forEach(b => { const k = b.dataset.atur, v = b.dataset.nilai;
       b.setAttribute('aria-pressed', k === 'spasi' ? String(!!s.spasi) === String(v === '1') : String(s[k]) === v); });
     $('atur-latin').checked = !!s.latin;
+    $('atur-angka').checked = !!s.angka;
   };
   document.querySelectorAll('[data-atur]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.atur, v = b.dataset.nilai;
@@ -869,6 +871,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     sinkronAtur(); gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik); simpan();
   }));
   $('atur-latin').addEventListener('change', e => { dok.setelan.latin = e.target.checked; gambarKertas(); simpan(); });
+  $('atur-angka').addEventListener('change', e => { dok.setelan.angka = e.target.checked; gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik); simpan(); });
 
   // ---------- Menu turun ----------
   const menu = [...document.querySelectorAll('details.turun')];
@@ -1013,7 +1016,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     } catch { pesan('Berkas ini bukan dokumen huruf Jawi yang dikenali.'); }
   };
   $('dok-salin').addEventListener('click', async () => {
-    const A = x => alihAksara(x, { spasi: !!dok.setelan.spasi });
+    const A = x => alihAksara(x, { spasi: !!dok.setelan.spasi, angka: !!dok.setelan.angka });
     const teks = dok.blok.filter(b => b.jenis !== 'gambar' && adaIsi(b)).map(b => b.jenis === 'tabel' ? b.sel.filter(r => r.some(x => x.trim())).map(r => r.map(x => A(polos(x))).join('\t')).join('\n') : LIST[b.jenis] ? butir(b.teks).map((x, i) => (b.jenis === 'nomor' ? A(String(i + 1)) : '•') + ' ' + A(polos(x))).join('\n') : A(polos(b.teks))).join('\n\n');
     if (!teks) { pesan('Belum ada teks untuk disalin.'); return; }
     try { await navigator.clipboard.writeText(teks); lacak('dokumen_salin'); pesan('Teks aksara disalin. Di Word, pakai font Noto Naskh Arabic dan paragraf kanan-ke-kiri.'); }

@@ -1,0 +1,110 @@
+slug: vokal
+nama: Vokal: alif, ya, wau
+label: vokal
+nama_panjang: Vokal dalam Jawi: alif, ya, wau, dan e pepet yang tidak ditulis
+judul: Vokal dalam Huruf Jawi: Alif, Ya, Wau, dan E Pepet
+deskripsi: Pelajaran 2 belajar huruf Jawi: cara menulis vokal a, i, é, u, o dengan alif, ya, dan wau, e pepet yang tidak ditulis, vokal di awal kata, contoh kata, dan latihan interaktif. Gratis.
+ajarkan: Penulisan vokal dalam huruf Jawi
+ringkas: Tiga huruf yang juga dipakai sebagai vokal: <i>alif</i> untuk <i>a</i>, <i>ya</i> untuk <i>i</i> dan <i>é</i>, <i>wau</i> untuk <i>u</i> dan <i>o</i>. E pepet tidak ditulis.
+h1: Vokal: alif, ya, wau
+lead: Jawi tidak punya huruf khusus untuk vokal. Bunyi vokal ditulis dengan tiga huruf: <span class="aks" dir="rtl">ا</span> <i>alif</i>, <span class="aks" dir="rtl">ي</span> <i>ya</i>, dan <span class="aks" dir="rtl">و</span> <i>wau</i>.
+=== isi
+  <section>
+    <h2>Tiga huruf vokal</h2>
+    <table class="banding">
+      <thead><tr><th>Bunyi</th><th>Huruf</th><th>Contoh</th></tr></thead>
+      <tbody>
+        <tr><td><i>a</i></td><td class="aks" dir="rtl">ا</td><td><i>batu</i> <span class="aks" data-aks="batu"></span></td></tr>
+        <tr><td><i>i</i>, <i>é</i></td><td class="aks" dir="rtl">ي</td><td><i>kopi</i> <span class="aks" data-aks="kopi"></span> · <i>méja</i> <span class="aks" data-aks="meja"></span></td></tr>
+        <tr><td><i>u</i>, <i>o</i></td><td class="aks" dir="rtl">و</td><td><i>buku</i> <span class="aks" data-aks="buku"></span> · <i>toko</i> <span class="aks" data-aks="toko"></span></td></tr>
+        <tr><td><i>e</i> pepet</td><td>tidak ditulis</td><td><i>besar</i> <span class="aks" data-aks="besar"></span></td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p><b>Satu huruf, dua bunyi.</b> Karena <span class="aks" dir="rtl">و</span> dipakai untuk <i>u</i> dan <i>o</i>, dan <span class="aks" dir="rtl">ي</span> untuk <i>i</i> dan <i>é</i>, pembaca menentukan bunyinya dari kata yang dikenalnya. <span class="aks" data-aks="toko"></span> dibaca <i>toko</i>, bukan <i>tuku</i>.</p></div>
+  </section>
+
+  <section>
+    <h2>Vokal di awal kata</h2>
+    <p>Kata yang diawali vokal selalu dimulai dengan <b>alif</b>. Untuk <i>i</i> dan <i>u</i>, alif itu diikuti <i>ya</i> atau <i>wau</i>. Untuk e pepet, cukup alif saja.</p>
+    <div class="kata-baris">
+      <span class="kata" data-w="ibu"><i>ibu</i></span>
+      <span class="kata" data-w="ikan"><i>ikan</i></span>
+      <span class="kata" data-w="ular"><i>ular</i></span>
+      <span class="kata" data-w="emak"><i>emak</i><small>ibu</small></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Diftong</h2>
+    <p>Bunyi <i>ai</i> dan <i>au</i> di akhir kata ditulis dengan alif lalu <i>ya</i> atau <i>wau</i>:</p>
+    <div class="kata-baris">
+      <span class="kata" data-w="pantai"><i>pantai</i></span>
+      <span class="kata" data-w="sungai"><i>sungai</i></span>
+      <span class="kata" data-w="pulau"><i>pulau</i></span>
+      <span class="kata" data-w="kerbau"><i>kerbau</i></span>
+    </div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>1 · Baca katanya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tulis">
+      <div class="latihan-kepala"><h3>2 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Ketik <i>ibu ke pasar</i> di alat dan perhatikan alif di awal <i>ibu</i>.</p>
+      <a class="tombol" href="../../?teks=ibu%20ke%20pasar#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara } = window.AksaraJawi;
+  const aks = w => alihAksara(w);
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const KATA = ['buku', 'kopi', 'ibu', 'ikan', 'ular', 'besar', 'kecil', 'tikus', 'toko', 'pulau', 'sungai', 'pantai', 'hutan', 'lembu', 'batu', 'bulu', 'kuda'];
+  const ubah = w => {
+    const v = [...w.matchAll(/[aiueo]/g)], m = pilih(v);
+    return w.slice(0, m.index) + pilih(['a', 'i', 'u', 'e', 'o'].filter(x => x !== m[0])) + w.slice(m.index + 1);
+  };
+  const pengecoh = w => {
+    const set = new Map([[aks(w), w]]);
+    for (let i = 0; set.size < 4 && i < 80; i++) { const x = ubah(w); if (!set.has(aks(x))) set.set(aks(x), x); }
+    return [...set.values()].slice(1);
+  };
+
+  latihan(document.getElementById('baca'), {
+    jumlah: 8,
+    buat: () => {
+      const w = pilih(KATA);
+      return {
+        kunci: w,
+        soal: `<span class="aks" lang="ms-Arab" dir="rtl">${aks(w)}</span>`,
+        ket: 'Kata ini dibaca…',
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: `<i>${x}</i>`, benar: x === w })),
+        pujian: `Benar! Dibaca ${w}.`,
+        koreksi: `Belum tepat. Dibaca ${w}.`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tulis'), {
+    jumlah: 8,
+    buat: () => {
+      const w = pilih(KATA);
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Mana tulisan Jawi untuk ${w}?`,
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: aks(x), aks: true, benar: x === w })),
+        pujian: `Benar! ${w} ditulis ${aks(w)}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${aks(w)}.`
+      };
+    }
+  });

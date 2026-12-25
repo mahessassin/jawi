@@ -1,0 +1,112 @@
+slug: aturan-alif-qaf
+nama: Aturan alif dan qaf
+label: alif
+nama_panjang: Kapan alif ditulis, dan qaf untuk k di akhir suku kata
+judul: Aturan Alif dan Qaf dalam Ejaan Jawi: Mata, Cuba, Makan, Sampan, Anak
+deskripsi: Pelajaran 3 belajar huruf Jawi: kapan bunyi a ditulis dengan alif, kaidah dua belas huruf "betapa segannya cik jam", qaf untuk k di akhir suku kata, contoh kata, dan latihan interaktif. Gratis.
+ajarkan: Aturan alif dan qaf dalam ejaan Jawi
+ringkas: Bunyi <i>a</i> tidak selalu ditulis alif. Ada aturannya, termasuk kaidah dua belas huruf <i>betapa segannya cik jam</i>. Lalu <i>k</i> di akhir suku kata menjadi qaf.
+h1: Aturan alif dan qaf
+lead: Mengapa <i>mata</i> ditulis <span class="aks" data-aks="mata"></span> tanpa alif di akhir, tetapi <i>lada</i> ditulis <span class="aks" data-aks="lada"></span> dengan alif? Pelajaran ini menjelaskan aturannya.
+=== isi
+  <section>
+    <h2>Alif di tengah kata</h2>
+    <div class="aturan">
+      <div><h3><span class="no">1</span>Suku kata terbuka</h3><p>Bunyi <i>a</i> pada suku kata kedua dari belakang yang <b>terbuka</b> (tidak ditutup konsonan) ditulis dengan alif: <i>makan</i> <span class="aks" data-aks="makan"></span>, <i>jalan</i> <span class="aks" data-aks="jalan"></span>.</p></div>
+      <div><h3><span class="no">2</span>Suku kata tertutup</h3><p>Bila suku kata itu <b>tertutup</b> konsonan, <i>a</i> tidak ditulis: <i>sampan</i> <span class="aks" data-aks="sampan"></span>, <i>tanda</i> <span class="aks" data-aks="tanda"></span>.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Alif di akhir kata</h2>
+    <p>Bunyi <i>a</i> di akhir kata biasanya ditulis alif. Kecualinya: kata dua suku yang <b>kedua vokalnya a</b> dan suku terakhirnya diawali salah satu dari dua belas huruf dalam kalimat hafalan <b><i>betapa segannya cik jam</i></b>:</p>
+    <p class="aks" dir="rtl" style="text-align:center;font-size:30px">ب ت ڤ س ݢ ن ڽ چ ک ج م ي</p>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Jawi</th><th>Mengapa</th></tr></thead>
+      <tbody>
+        <tr><td><i>mata</i></td><td class="aks" data-aks="mata"></td><td>ma-ta, huruf ta termasuk dua belas huruf: tanpa alif</td></tr>
+        <tr><td><i>baca</i></td><td class="aks" data-aks="baca"></td><td>ba-ca, huruf ca termasuk: tanpa alif</td></tr>
+        <tr><td><i>lada</i></td><td class="aks" data-aks="lada"></td><td>huruf da tidak termasuk: pakai alif</td></tr>
+        <tr><td><i>cuba</i></td><td class="aks" data-aks="cuba"></td><td>vokal pertama <i>u</i>, bukan <i>a</i>: pakai alif</td></tr>
+        <tr><td><i>tanda</i></td><td class="aks" data-aks="tanda"></td><td>suku pertama tertutup: pakai alif</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Qaf untuk <i>k</i> di akhir suku kata</h2>
+    <p>Bunyi <i>k</i> di awal suku kata ditulis <span class="aks" dir="rtl">ک</span> <i>kaf</i>, tetapi di akhir suku kata ditulis <span class="aks" dir="rtl">ق</span> <i>qaf</i>:</p>
+    <div class="kata-baris">
+      <span class="kata" data-w="anak"><i>anak</i></span>
+      <span class="kata" data-w="masuk"><i>masuk</i></span>
+      <span class="kata" data-w="emak"><i>emak</i></span>
+      <span class="kata" data-w="kakak"><i>kakak</i></span>
+    </div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="alif">
+      <div class="latihan-kepala"><h3>1 · Pakai alif di akhir?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tulis">
+      <div class="latihan-kepala"><h3>2 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Ketik <i>mata kaca lada</i> di alat dan bandingkan akhir ketiga kata itu.</p>
+      <a class="tombol" href="../../?teks=mata%20kaca%20lada#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara } = window.AksaraJawi;
+  const aks = w => alihAksara(w);
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const TANPA = ['mata', 'kata', 'baca', 'bapa', 'kaca', 'sama', 'gaya'];
+  const DENGAN = ['lada', 'bawa', 'cuba', 'duka', 'guna', 'tanda', 'bunga'];
+
+  latihan(document.getElementById('alif'), {
+    jumlah: 8,
+    buat: () => {
+      const ya = Math.random() < .5, w = pilih(ya ? DENGAN : TANPA);
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Apakah ${w} ditulis dengan alif di akhir?`,
+        pilihan: [{ isi: 'Ya, pakai alif', benar: ya }, { isi: 'Tidak', benar: !ya }],
+        pujian: `Benar! ${w} ditulis ${aks(w)}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${aks(w)}.`
+      };
+    }
+  });
+
+  const KATA = [...TANPA, ...DENGAN, 'makan', 'jalan', 'sampan', 'anak', 'masuk', 'kakak', 'padang'];
+  const VARIAN = w => {
+    const a = aks(w), out = new Set();
+    out.add(a.endsWith('ا') ? a.slice(0, -1) : a + 'ا');
+    out.add(a.replace(/ق/g, 'ک'));
+    out.add(a.replace(/^(.)ا/, '$1'));
+    out.add(a.length > 2 ? a.slice(0, 1) + 'ا' + a.slice(1) : a + 'ا');
+    out.delete(a);
+    return acak([...out]).slice(0, 3);
+  };
+
+  latihan(document.getElementById('tulis'), {
+    jumlah: 8,
+    buat: () => {
+      const w = pilih(KATA), a = aks(w);
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Mana tulisan Jawi untuk ${w}?`,
+        pilihan: acak([a, ...VARIAN(w)]).map(x => ({ isi: x, aks: true, benar: x === a })),
+        pujian: `Benar! ${w} ditulis ${a}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${a}.`
+      };
+    }
+  });

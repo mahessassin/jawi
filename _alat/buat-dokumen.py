@@ -60,7 +60,7 @@ potong('    <h3>Menulis</h3>', '    <h3>Tebal, miring, ukuran, dan tautan</h3>',
       <li><b>e</b> pepet tidak ditulis, <b>é</b> taling ditulis dengan ya: <i>besar</i> → <span class="aks" data-aks="besar"></span>, <i>boleh</i> → <span class="aks" data-aks="boleh"></span>.</li>
       <li>Vokal a di suku kata terbuka kedua dari belakang ditulis dengan alif: <i>kata</i> → <span class="aks" data-aks="kata"></span>, <i>makan</i> → <span class="aks" data-aks="makan"></span>.</li>
       <li>Kata ulang ditulis dengan angka dua: <i>anak-anak</i> → <span class="aks" data-aks="anak-anak"></span>. Awalan <i>di-</i> dan akhiran ditulis bersambung: <i>dimakan</i> → <span class="aks" data-aks="dimakan"></span>.</li>
-      <li>Koma, titik koma, dan tanda tanya diganti tanda Arab: <span class="aks" data-aks=", ; ?"></span>. Angka tetap 0–9.</li>
+      <li>Koma, titik koma, dan tanda tanya diganti tanda Arab: <span class="aks" data-aks=", ; ?"></span>. Angka tetap 0–9; untuk angka Arab seperti <span class="aks" dir="rtl">١٩٤٥</span>, buka <b>Pengaturan tampilan</b> lalu centang <b>Pakai angka Arab</b>.</li>
       <li>Hasilnya mengikuti aturan umum, jadi sebagian kata bisa berbeda dari ejaan kamus. Bila perlu, ubah ejaan Latinnya.</li>
     </ul>
 """)
@@ -68,7 +68,7 @@ potong('    <h3>Menempel ke Word atau aplikasi lain</h3>', '  </div>\n</dialog>'
     <p><b>Dokumen → Salin teks aksara</b> menyalin teksnya dalam huruf Jawi (Unicode Arab). Di Word, pakai font Arab yang memuat huruf Jawi, misalnya <a href="https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic" target="_blank" rel="noopener">Noto Naskh Arabic</a>, dan atur paragraf kanan-ke-kiri. Untuk dikirim ke orang lain, PDF lebih aman.</p>
 """)
 rep('Nomornya otomatis ditulis dengan angka Kawi, misalnya <span class="aks" data-aks="1"></span>, <span class="aks" data-aks="2"></span>.',
-    'Nomornya ditulis dengan angka biasa (1, 2, 3), seperti kebiasaan Jawi masa kini.')
+    'Nomornya ditulis dengan angka biasa (1, 2, 3), seperti kebiasaan Jawi masa kini, atau angka Arab bila pilihan <b>Pakai angka Arab</b> dicentang.')
 
 # ---------- Skrip ----------
 rep("  const { alihAksara, latinRapi } = window.AksaraKawi;", "  const { alihAksara, latinRapi } = window.AksaraJawi;")
@@ -78,7 +78,7 @@ rep("""  // tanpa memisahkan pasangan (sesudah penyambung U+11F42) atau layar (U
   const putus = t => t;""")
 rep("  const SETELAN = { spasi: false, ukuran: 18, rata: 'kiri', latin: false };", "  const SETELAN = { spasi: true, ukuran: 18, rata: 'kiri', latin: false };")
 rep("  const aks = t => { const h = alihAksara(t, { pasangan: true, spasi: !!dok.setelan.spasi }); return garis(dok.setelan.spasi ? h : putus(h)); };",
-    "  const aks = t => { const h = alihAksara(t, { spasi: !!dok.setelan.spasi }); return garis(dok.setelan.spasi ? h : putus(h)); };")
+    "  const aks = t => { const h = alihAksara(t, { spasi: !!dok.setelan.spasi, angka: !!dok.setelan.angka }); return garis(dok.setelan.spasi ? h : putus(h)); };")
 rep("""      { id: idBaru(), jenis: 'judul', teks: 'Swasti śrī' },
       { id: idBaru(), jenis: 'paragraf', teks: 'Bhinnêka tunggal ika tan hana dharma mangrwa.' },
       { id: idBaru(), jenis: 'paragraf', teks: 'Ini contoh dokumen dalam aksara Kawi. Tulis dengan huruf Latin, aksaranya langsung muncul. Angka juga otomatis, misalnya tahun 1948 Śaka.' },""",
@@ -89,7 +89,15 @@ rep("pesan('Teks aksara disalin. Di Word, pakai font Noto Sans Kawi agar tampil 
 rep("const A = window.AksaraKawi;", "const A = window.AksaraJawi;")
 rep("el.textContent = A.alihAksara(el.dataset.aks, { pasangan: true, spasi: false }); el.lang = 'kaw-Kawi';",
     "el.textContent = A.alihAksara(el.dataset.aks); el.lang = 'ms-Arab'; el.dir = 'rtl';")
-rep("    const A = x => alihAksara(x, { pasangan: true, spasi: !!dok.setelan.spasi });", "    const A = x => alihAksara(x, { spasi: !!dok.setelan.spasi });")
+rep("    const A = x => alihAksara(x, { pasangan: true, spasi: !!dok.setelan.spasi });", "    const A = x => alihAksara(x, { spasi: !!dok.setelan.spasi, angka: !!dok.setelan.angka });")
+# Pilihan angka Arab (٠–٩), disimpan bersama setelan dokumen
+rep('        <div class="baris"><label class="cek"><input type="checkbox" id="atur-latin"> Tampilkan tulisan Latin di bawah aksara</label></div>',
+    '        <div class="baris"><label class="cek"><input type="checkbox" id="atur-latin"> Tampilkan tulisan Latin di bawah aksara</label></div>\n'
+    '        <div class="baris"><label class="cek"><input type="checkbox" id="atur-angka"> Pakai angka Arab (<span lang="ar" style="font-family:\'Aksara Jawi\',\'Noto Naskh Arabic\',sans-serif">١٢٣</span>)</label></div>')
+rep("    $('atur-latin').checked = !!s.latin;", "    $('atur-latin').checked = !!s.latin;\n    $('atur-angka').checked = !!s.angka;")
+rep("  $('atur-latin').addEventListener('change', e => { dok.setelan.latin = e.target.checked; gambarKertas(); simpan(); });",
+    "  $('atur-latin').addEventListener('change', e => { dok.setelan.latin = e.target.checked; gambarKertas(); simpan(); });\n"
+    "  $('atur-angka').addEventListener('change', e => { dok.setelan.angka = e.target.checked; gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik); simpan(); });")
 
 # ---------- Arah kanan ke kiri ----------
 rep('.kertas[data-rata=kanan] p.aks-teks{text-align:right}',
@@ -125,3 +133,6 @@ print('selesai', len(s))
 import shutil
 for nama in ('fitur.js', 'sw.js'):
     shutil.copy(os.path.join(os.path.dirname(SUMBER), nama), os.path.join(os.path.dirname(TUJUAN), nama))
+
+# Penanda versi berkas bersama (hindari cache lama)
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import versi; versi.pasang()

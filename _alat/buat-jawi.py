@@ -141,7 +141,8 @@ rep('<p class="salam"><span class="aks" lang="jv-Java">ꦱꦸꦒꦼꦁ ꦫꦮꦸ
     f'<p class="salam"><span class="aks" lang="{LANG}" dir="rtl">{SALAM}</span> Selamat datang</p>')
 rep('<h1>Alih aksara <i>Jawa</i></h1>', '<h1>Alih aksara <i>Jawi</i></h1>')
 rep('<a href="#paribasan">Paribasan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../sunda/">Aksara Sunda</a>',
-    '<a href="#ungkapan">Peribahasa</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../burung/">Aksara Burung</a>')
+    '<a href="#ungkapan">Peribahasa</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a href="belajar/">Belajar</a><a class="ganti-basa" href="../burung/">Aksara Burung</a>')
+rep('<li class="teks"><a href="dokumen/">Dokumen</a></li>', '<li class="teks"><a href="dokumen/">Dokumen</a></li><li class="teks"><a href="belajar/">Belajar</a></li>')
 rep('<p class="lead">Ketik dalam huruf Latin, aksara Jawa langsung muncul, lengkap dengan pasangan dan sandhangan. Bisa juga sebaliknya, dari aksara ke Latin.</p>',
     '<p class="lead">Ketik dalam huruf Latin, tulisan Jawi (Arab-Melayu) langsung muncul, mengikuti aturan ejaan Jawi untuk bahasa Melayu dan Indonesia.</p>')
 seg = json.loads(subprocess.check_output(['node', '-e', 'const B=require(%s);console.log(JSON.stringify(B.analisis("Arab-Melayu").map(s=>[s.a,s.l])))' % json.dumps(MESIN)]))
@@ -162,7 +163,7 @@ potong('<p class="cat hanya-maju">e = pepet', '</p>',
        f'<p class="cat hanya-maju"><b>e</b> = pepet, tidak ditulis: <b>empat</b> → <span class="aks" dir="rtl">{C["empat"]}</span>; <b>é</b> = taling, ditulis ي (ketik .e atau è juga bisa). '
        f'Alif ditulis pada suku terbuka kedua terakhir (<b>makan</b> → <span class="aks" dir="rtl">{C["makan"]}</span>), tidak pada suku tertutup (<b>sampan</b> → <span class="aks" dir="rtl">{C["sampan"]}</span>). '
        f'a di akhir kata beralif, kecuali pola seperti <b>mata</b> → <span class="aks" dir="rtl">{C["mata"]}</span>. k di akhir kata menjadi ق: <b>masuk</b> → <span class="aks" dir="rtl">{C["masuk"]}</span>. '
-       f'Kata ulang: <b>anak-anak</b> → <span class="aks" dir="rtl">{C["anak"]}</span>. Kata serapan Arab mengikuti ejaan aslinya: <b>ilmu</b> → <span class="aks" dir="rtl">{C["ilmu"]}</span>.</p>')
+       f'Kata ulang: <b>anak-anak</b> → <span class="aks" dir="rtl">{C["anak"]}</span>. Kata serapan Arab mengikuti ejaan aslinya: <b>ilmu</b> → <span class="aks" dir="rtl">{C["ilmu"]}</span>. Angka tetap 0–9; nyalakan <b>Angka Arab</b> untuk menulis <b>1945</b> → <span class="aks" dir="rtl">١٩٤٥</span>.</p>')
 rep(f'<span id="lbl-kanan">Aksara Jawa</span> <span class="aks hanya-maju" aria-hidden="true">ꦲꦏ꧀ꦱꦫ ꦗꦮ</span>',
     f'<span id="lbl-kanan">Huruf Jawi</span> <span class="aks hanya-maju" aria-hidden="true">{JUDUL}</span>')
 rep('<div id="hasil" class="aks" lang="jv-Java" aria-live="polite"></div>', f'<div id="hasil" class="aks" lang="{LANG}" dir="rtl" aria-live="polite"></div>')
@@ -201,7 +202,7 @@ HURUF_JS = r'''  const tile = (aks, lat, nama, sisipan = lat) =>
   $('g-wyanjana').innerHTML = MELAYU.map(([a, l, n, s]) => tile(a, l, n, s || l)).join('') + ARAB.map(([a, l, n]) => tile(a, l, n + ' · serapan Arab', '')).join('');
   $('g-ngimbang').innerHTML = KHAS.map(([a, l, n]) => tile(a, l, n)).join('');
   $('g-sandhangan').innerHTML = ['kata', 'kita', 'buku', 'besar', 'boleh', 'makan', 'tanda', 'empat'].map(w => tile(alihAksara(w), w, '')).join('');
-  $('g-pada').innerHTML = tile('،', ',', 'koma') + tile('؟', '?', 'tanya') + tile('؛', ';', 'titik koma') + tile(alihAksara('anak-anak'), 'anak-anak', 'kata ulang = ٢');
+  $('g-pada').innerHTML = tile('،', ',', 'koma') + tile('؟', '?', 'tanya') + tile('؛', ';', 'titik koma') + tile(alihAksara('anak-anak'), 'anak-anak', 'kata ulang = ٢') + tile('١٢٣', '123', 'angka Arab (pilihan)');
   document.querySelector('.ref').addEventListener('click', e => {
     const b = e.target.closest('.tile'); if (!b || !b.dataset.s) return;
     sisip(b.dataset.s);
@@ -281,6 +282,7 @@ HURUF_HTML = f'''<section class="ref" id="huruf"><div class="wrap">
     <h2>Huruf dan ejaan Jawi</h2>
     <span class="aks" dir="rtl" aria-hidden="true">{JUDUL}</span>
     <p class="cat">Klik huruf atau contoh untuk menambahkannya ke kotak Latin.</p>
+    <p class="cat">Ingin belajar dari dasar? Ikuti <a href="belajar/">5 pelajaran huruf Jawi</a>, lengkap dengan latihan.</p>
   </div>
   <h3>Huruf <span class="aks" dir="rtl" aria-hidden="true">{HURUF_A}</span><small>huruf Arab yang dipakai untuk bahasa Melayu, lalu huruf yang hanya dipakai untuk kata serapan Arab</small></h3>
   <div class="grid" id="g-wyanjana"></div>
@@ -320,6 +322,9 @@ FAQ = [
     ('Apa beda Jawi, Arab-Melayu, dan Pegon?',
      'Jawi dan Arab-Melayu adalah nama yang sama untuk huruf Arab bahasa Melayu; di Indonesia lebih dikenal sebagai Arab-Melayu. Pegon adalah huruf Arab untuk bahasa Jawa, Sunda, dan Madura, dengan beberapa huruf berbeda, misalnya ga ڮ dan nya ۑ, dan biasanya berharakat. Pegon akan ditambahkan di situs ini kemudian.',
      'Jawi dan Arab-Melayu adalah nama yang sama untuk huruf Arab bahasa Melayu; di Indonesia lebih dikenal sebagai Arab-Melayu. <b>Pegon</b> adalah huruf Arab untuk bahasa Jawa, Sunda, dan Madura, dengan beberapa huruf berbeda, misalnya ga <span class="aks" lang="jv-Arab" dir="rtl">ڮ</span> dan nya <span class="aks" lang="jv-Arab" dir="rtl">ۑ</span>, dan biasanya berharakat. Pegon akan ditambahkan di situs ini kemudian.'),
+    ('Apakah Jawi punya angka sendiri?',
+     'Ya. Naskah dan kitab Jawi lama memakai angka Arab ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩, ditulis dari kiri ke kanan seperti angka biasa. Tulisan Jawi masa kini juga lazim memakai angka 0–9, jadi alat ini memakai angka biasa sebagai bawaan. Nyalakan pilihan Angka Arab untuk mengubah 1945 menjadi ١٩٤٥. Tanda ulang ٢ pada anak-anak juga berasal dari angka 2 Arab.',
+     'Ya. Naskah dan kitab Jawi lama memakai <b>angka Arab</b> <span class="aks" lang="ms-Arab" dir="rtl">٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩</span>, ditulis dari kiri ke kanan seperti angka biasa. Tulisan Jawi masa kini juga lazim memakai angka 0–9, jadi alat ini memakai angka biasa sebagai bawaan. Nyalakan pilihan <b>Angka Arab</b> untuk mengubah <i>1945</i> menjadi <span class="aks" lang="ms-Arab" dir="rtl">١٩٤٥</span>. Tanda ulang ٢ pada <i>anak-anak</i> juga berasal dari angka 2 Arab.'),
     ('Apakah alih aksara Jawi ini gratis dan aman?',
      'Ya, gratis. Semua proses berjalan di browser, jadi teks yang diketik dan foto yang diunggah tidak dikirim ke server.',
      'Ya, gratis. Semua proses berjalan di browser, jadi teks yang diketik dan foto yang diunggah tidak dikirim ke server.'),
@@ -428,6 +433,25 @@ rep('h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}',
 # Huruf Arab Naskh butuh baris lebih tinggi di tabel
 rep('.tile .aks{font-size:38px;line-height:2.15;', '.tile .aks{font-size:34px;line-height:2.3;')
 
+# Pilihan "Angka Arab": 0–9 menjadi ٠–٩ (bawaannya mati; tulisan Jawi masa kini lazim memakai 0–9)
+rep(""".lbl .seg button{min-height:32px;padding:0 12px;font-size:13px}""",
+    """.lbl .seg button{min-height:32px;padding:0 12px;font-size:13px}
+.lbl .pil-angka{min-height:38px;padding:0 12px;font-size:13px;border:1px solid var(--line);border-radius:999px;margin-left:auto}
+.lbl .pil-angka .ang{font-family:'Aksara Jawi','Noto Naskh Arabic',sans-serif;font-size:16px;margin-left:4px}
+.lbl .pil-angka[aria-pressed=true]{background:var(--hover);color:var(--aksen);font-weight:600;border-color:var(--aksen)}""")
+rep("""          <button type="button" id="m-spasi" aria-pressed="false" title="Kata dipisah spasi agar mudah dibaca, konsonan akhir kata diberi pangkon">Berspasi</button>
+        </div></div>""",
+    """          <button type="button" id="m-spasi" aria-pressed="false" title="Kata dipisah spasi agar mudah dibaca">Berspasi</button>
+        </div><button type="button" class="pil-angka hanya-maju" id="m-angka" aria-pressed="false" title="Tulis angka dengan angka Arab ٠–٩ seperti di naskah Jawi lama (pilihan, tidak wajib)">Angka Arab <span class="ang" lang="ar" aria-hidden="true">١٢٣</span></button></div>""")
+rep('title="Tulisan baku: kata disambung tanpa spasi, konsonan akhir kata disambung pasangan">Tanpa spasi</button>', 'title="Kata disambung tanpa spasi">Tanpa spasi</button>')
+rep("  $('m-spasi').addEventListener('click', () => setSpasi(true));",
+    """  $('m-spasi').addEventListener('click', () => setSpasi(true));
+  const setAngka = p => { window.AksaraJawi.aturAngka(p); $('m-angka').setAttribute('aria-pressed', p); simpan('angka', p ? 'ya' : 'tidak'); tulis(); window.editorAksara?.segarkan(); };
+  $('m-angka').addEventListener('click', () => setAngka($('m-angka').getAttribute('aria-pressed') !== 'true'));""")
+rep("  setSpasi(true);\n", "  setSpasi(true);\n  if (ambil('angka') === 'ya') setAngka(true);\n")
 s = motif.pasang(s, 'jawi', '#23260f')
 open(TUJUAN, 'w').write(s)
 print('selesai', len(s))
+
+# Penanda versi berkas bersama (hindari cache lama)
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import versi; versi.pasang()
