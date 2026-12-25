@@ -1,0 +1,14 @@
+{
+  "name": "Alih Aksara Jawi",
+  "short_name": "Aksara Jawi",
+  "description": "Alih aksara Latin ke huruf Jawi (Arab-Melayu).",
+  "lang": "id",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f9faf3",
+  "theme_color": "#5b6b1e",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
