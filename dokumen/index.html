@@ -317,6 +317,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   "isPartOf": {"@type": "WebSite", "name": "Alih aksara Jawi", "url": "https://aksara.terus.in/jawi/"}
 }
 </script>
+<script src="/alat/analitik.js"></script>
 </head>
 <body class="app">
 
@@ -1085,16 +1086,6 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   const A = window.AksaraJawi;
   document.querySelectorAll('[data-aks]').forEach(el => { el.textContent = A.alihAksara(el.dataset.aks); el.lang = 'ms-Arab'; el.dir = 'rtl'; });
   document.querySelector('a.traktir').addEventListener('click', () => window.lacak?.('saweria_klik', { tempat: 'melayang', halaman: location.pathname }));
-  // Analytics hanya kalau pengunjung sudah mengizinkan di halaman alih aksara
-  const izin = (document.cookie.match(/(?:^|; )izin-analitik=(ya|tidak)/) || [])[1] || (() => { try { return localStorage.getItem('izin-analitik'); } catch (e) { return null; } })();
-  if (izin === 'ya' && location.protocol === 'https:' && /(^|\.)terus\.in$/.test(location.hostname)) {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtm.js?id=G-HC21W2ZJ7P';
-    document.head.appendChild(sc);
-    window.lacak = (n, p) => gtag('event', n, p);
-  }
 })();
 </script>
 <script>
