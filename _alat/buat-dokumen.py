@@ -98,6 +98,7 @@ rep('.kertas[data-rata=kanan] p.aks-teks{text-align:right}',
     '.kertas[data-rata=tengah] p.aks-teks{text-align:center}\n.kertas[data-rata=rata] p.aks-teks{text-align:justify}\n'
     '.kertas .lat{direction:ltr;text-align:right}\n.kertas[data-rata=kiri] .lat{text-align:left}\n.kertas[data-rata=tengah] .lat,.kertas .b-judul .lat{text-align:center}\n'
     '.kertas .aks-daftar,.kertas .aks-tabel{direction:rtl}\n.kertas .aks-daftar{padding-left:0;padding-right:.4em}\n.kertas .aks-daftar .penanda{text-align:left}\n'
+    '.kertas[data-tata=samping]>div:has(>.lat),.kertas[data-tata=samping] .aks-daftar .isi{direction:rtl}\n.kertas[data-tata=samping]>div>.lat,.kertas[data-tata=samping] .isi>.lat{text-align:left}\n'
     '.kertas .aks-tabel th,.kertas .aks-tabel td{text-align:right}\n.kertas figcaption,.kertas figcaption .lat{text-align:center}\n'
     '.dlg-isi .aks{direction:rtl;unicode-bidi:isolate}')
 # Lukis gambar: kata Arab dilukis kanan ke kiri, rata kanan pada kotaknya
@@ -119,3 +120,8 @@ assert not sisa, sisa
 os.makedirs(os.path.dirname(TUJUAN), exist_ok=True)
 open(TUJUAN, 'w', encoding='utf-8').write(s)
 print('selesai', len(s))
+
+# Fitur bersama (urungkan, pengaturan halaman, seret blok, cari, tanpa internet): berkas yang sama dengan Dokumen Kawi
+import shutil
+for nama in ('fitur.js', 'sw.js'):
+    shutil.copy(os.path.join(os.path.dirname(SUMBER), nama), os.path.join(os.path.dirname(TUJUAN), nama))
