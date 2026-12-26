@@ -108,6 +108,10 @@ main.ruang{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);
 .alat-tulis::after{content:'';position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 .alat-tulis .catat{font-size:12px;color:var(--soft);line-height:1.35;flex:1 1 100%;margin:0}
 .seg-mati button{min-height:34px;padding:0 13px}
+.ucapan-dok{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer}
+.ucapan-dok:hover{border-color:var(--aksen)}
+.ucapan-dok input{margin:0;accent-color:var(--aksen)}
+.ucapan-dok[hidden]{display:none}
 .format{display:inline-flex;gap:4px}
 .format .tbl{min-width:38px;min-height:38px;padding:0 10px;font-size:15px}
 .format .tbl b{font-weight:800}
@@ -875,6 +879,27 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   }));
   $('atur-latin').addEventListener('change', e => { dok.setelan.latin = e.target.checked; gambarKertas(); simpan(); });
   $('atur-angka').addEventListener('change', e => { dok.setelan.angka = e.target.checked; gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik); simpan(); });
+  // Tulis sesuai ucapan: bunyi peluncur y/w di antara dua vokal (setiap → setiyap). Pilihan bersama dengan halaman
+  // alih aksara (kunci 'aksara-ucapan'), jadi berlaku di semua halaman aksara.terus.in.
+  {
+    const M = Object.values(window).find(v => v && typeof v === 'object' && v.alihAksara === alihAksara), kotak = $('ucapan');
+    if (!kotak) { /* halaman tanpa pilihan ini */ }
+    else if (!M || !M.aturUcapan) kotak.closest('label').hidden = true;
+    else {
+      let awal = false;
+      try { awal = localStorage.getItem('aksara-ucapan') === 'ya'; } catch (e) {}
+      if (alihAksara('setiap', { ucapan: false }) === alihAksara('setiap', { ucapan: true }))
+        kotak.closest('label').title = 'Sambungan y dan w setelah i dan u sudah otomatis. Pilihan ini menambah sambungan setelah o dan é: doa → dowa';
+      M.aturUcapan(awal); kotak.checked = awal;
+      if (awal) { gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik); }
+      kotak.addEventListener('change', () => {
+        M.aturUcapan(kotak.checked);
+        try { localStorage.setItem('aksara-ucapan', kotak.checked ? 'ya' : 'tidak'); } catch (e) {}
+        gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik);
+        lacak('dokumen_ucapan', { nyala: kotak.checked });
+      });
+    }
+  }
 
   // ---------- Menu turun ----------
   const menu = [...document.querySelectorAll('details.turun')];
