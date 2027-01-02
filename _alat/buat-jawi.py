@@ -428,8 +428,6 @@ rep('/* Paribasan */', '/* Kepala bagian peribahasa */')
 sisa = re.findall('[ꦀ-꧟]+', s)
 assert not sisa, ('masih ada aksara Jawa', sisa[:10])
 import motif
-rep('h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}',
-    'h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}\nh3 .aks{flex-shrink:0}\n@media (max-width:640px){h3:has(small){flex-wrap:wrap;row-gap:4px}h3 small{flex-basis:100%;margin-left:0}}')
 # Huruf Arab Naskh butuh baris lebih tinggi di tabel
 rep('.tile .aks{font-size:38px;line-height:2.15;', '.tile .aks{font-size:34px;line-height:2.3;')
 
